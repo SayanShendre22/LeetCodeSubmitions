@@ -1,29 +1,21 @@
 class Solution {
     public String resultingString(String s) {
-        Stack<Integer> st = new Stack<>();
+        StringBuilder st = new StringBuilder();
 
         for (char ch : s.toCharArray()) {
-            int c = ch - 'a';
+            if (st.length() > 0) {
+                int a = st.charAt(st.length() - 1) - 'a';
+                int b = ch - 'a';
 
-            if (st.isEmpty()) {
-                st.push(c);
-                continue;
+                if ((a + 1) % 26 == b || (b + 1) % 26 == a) {
+                    st.deleteCharAt(st.length() - 1);
+                    continue;
+                }
             }
 
-            if ((st.peek() + 1) % 26 == c ||
-                st.peek() == (c + 1) % 26) {
-                st.pop();
-            } else {
-                st.push(c);
-            }
+            st.append(ch);
         }
 
-        StringBuilder ans = new StringBuilder();
-
-        for (int i : st) {
-            ans.append((char) (i + 'a'));
-        }
-
-        return ans.toString();
+        return st.toString();
     }
 }
