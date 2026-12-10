@@ -9,13 +9,10 @@ class Solution {
             int b = op[1];
             if (map.containsKey(a)) {
                 int idx = map.get(a);
+                nums[idx] = b;
                 map.remove(a);
                 map.put(b, idx);
             }
-        }
-
-        for (int i : map.keySet()) {
-            nums[map.get(i)] = i;
         }
 
         return nums;
